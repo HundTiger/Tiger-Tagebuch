@@ -1,1 +1,163 @@
 
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tiger | Gästebuch</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: radial-gradient(ellipse at top, #16304b, #081524 70%);
+    color: #f4f5f7;
+    font-family: Arial, sans-serif;
+    line-height: 1.7;
+    min-height: 100vh;
+}
+
+header {
+    text-align: center;
+    padding: 25px 20px 15px;
+}
+
+.titelbild {
+    width: 100%;
+    max-width: 450px;
+    height: auto;
+}
+
+nav {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 15px;
+    border-bottom: 1px solid #e6c46b;
+}
+
+nav a {
+    color: #e6c46b;
+    text-decoration: none;
+    padding: 8px 20px;
+    border: 1px solid #796a44;
+    border-radius: 25px;
+}
+
+nav a:hover,
+nav a.active {
+    background: #e6c46b;
+    color: #081524;
+}
+
+main {
+    max-width: 850px;
+    margin: 45px auto;
+    padding: 20px;
+}
+
+.panel {
+    background: linear-gradient(145deg, #193550, #10243a);
+    border: 1px solid #796a44;
+    border-radius: 20px;
+    text-align: center;
+    padding: clamp(25px, 6vw, 50px);
+    box-shadow: 0 15px 40px #0004;
+}
+
+.pfote {
+    font-size: 60px;
+}
+
+h1 {
+    color: #e6c46b;
+}
+
+p {
+    color: #dce4ed;
+}
+
+.status {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 10px 20px;
+    border: 1px dashed #796a44;
+    border-radius: 25px;
+    color: #e6c46b;
+    font-size: 14px;
+}
+
+.signatur {
+    margin-top: 30px;
+    color: #e6c46b;
+    font-weight: bold;
+}
+
+footer {
+    text-align: center;
+    color: #aab8c7;
+    font-size: 13px;
+    padding: 30px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <img class="titelbild"
+         src="Tiger-Banner.png"
+         alt="Tiger">
+</header>
+
+<nav>
+    <a href="index.html">Home</a>
+    <a href="geschichten.html">Geschichten</a>
+    <a href="gaestebuch.html" class="active">Gästebuch</a>
+</nav>
+
+<main>
+
+<section class="panel">
+
+    <div class="pfote">🐾</div>
+
+    <h1>Mein Gästebuch</h1>
+
+    <p>
+        Auch ihr sollt hier eure Pfotenabdrücke
+        hinterlassen können!
+    </p>
+
+    <p>
+        In Zukunft könnt ihr mir hier Nachrichten,
+        Grüße und Kommentare zu meinen Geschichten
+        hinterlassen.
+    </p>
+
+    <p>
+        Ich freue mich schon darauf, von euch zu hören.
+    </p>
+
+    <div class="status">
+        🚧 Bald verfügbar
+    </div>
+
+    <div class="signatur">
+        Euer Tiger 🐾
+    </div>
+
+</section>
+
+</main>
+
+<footer>
+    Tiger – Meine Geschichte geht weiter 🐾
+</footer>
+
+</body>
+</html>
