@@ -112,7 +112,10 @@
             ▶ Geschichte anhören
         </button>
 
-        <iframe id="audio1" title="Geschichte 1" allow="autoplay"></iframe>
+        <iframe id="audio1"
+                title="Geschichte 1"
+                allow="autoplay">
+        </iframe>
     </div>
 
     <div class="geschichte">
@@ -123,7 +126,10 @@
             ▶ Geschichte anhören
         </button>
 
-        <iframe id="audio2" title="Geschichte 2" allow="autoplay"></iframe>
+        <iframe id="audio2"
+                title="Geschichte 2"
+                allow="autoplay">
+        </iframe>
     </div>
 
 </main>
@@ -134,196 +140,18 @@
 
 <script>
     const audios = {
-        audio1: "HIER_GOOGLE_DRIVE_LINK_TIGER_1",
-        audio2: "HIER_GOOGLE_DRIVE_LINK_TIGER_2"
+        audio1: "https://drive.google.com/file/d/1fvXxh2_sl5pKwHL9Sme4rh5MJG1IN91S/preview",
+        audio2: "https://drive.google.com/file/d/1-WYzScrU7aXRdKUUvSOMYkxxMQZ9f2BJ/preview"
     };
 
     function abspielen(id) {
-        const link = audios[id];
-        const match = link.match(/\/file\/d\/([^/?]+)/)
-            || link.match(/[?&]id=([^&]+)/);
-
-        if (!match) {
-            alert("Audio folgt in Kürze.");
-            return;
-        }
-
         document.querySelectorAll("iframe").forEach(player => {
             player.style.display = "none";
             player.removeAttribute("src");
         });
 
         const player = document.getElementById(id);
-
-        player.src = "https://drive.google.com/file/d/"
-            + encodeURIComponent(match[1]) + "/preview";
-
-        player.style.display = "block";
-    }
-</script>
-
-</body>
-</html>
-
-<!DOCTYPE html>
-<html lang="de">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tiger – Geschichten-Tagebuch</title>
-
-    <style>
-        * {
-            box-sizing: border-box;
-        }
-
-        body {
-            margin: 0;
-            font-family: Arial, sans-serif;
-            background: #141820;
-            color: #ffffff;
-        }
-
-        header {
-            text-align: center;
-            padding: 65px 20px;
-            background: linear-gradient(135deg, #34465e, #19212e);
-            border-bottom: 3px solid #e6c46b;
-        }
-
-        header h1 {
-            font-size: 55px;
-            letter-spacing: 8px;
-            color: #e6c46b;
-            margin: 0 0 15px;
-        }
-
-        header p {
-            margin: 10px 0;
-        }
-
-        main {
-            max-width: 800px;
-            margin: 35px auto;
-            padding: 0 20px;
-        }
-
-        .geschichte {
-            background: #34465e;
-            border: 1px solid #526780;
-            border-left: 5px solid #e6c46b;
-            border-radius: 12px;
-            padding: 25px;
-            margin-bottom: 20px;
-        }
-
-        .geschichte h2 {
-            color: #e6c46b;
-            margin: 0 0 15px;
-        }
-
-        .datum {
-            color: #d5dce6;
-            font-size: 14px;
-        }
-
-        button {
-            background: #e6c46b;
-            color: #141820;
-            padding: 13px 22px;
-            border: none;
-            border-radius: 8px;
-            font-size: 15px;
-            font-weight: bold;
-            cursor: pointer;
-        }
-
-        button:hover {
-            background: #ffe09a;
-        }
-
-        iframe {
-            display: none;
-            width: 100%;
-            height: 150px;
-            border: none;
-            border-radius: 8px;
-            margin-top: 20px;
-        }
-
-        footer {
-            text-align: center;
-            padding: 30px;
-            color: #aab2bf;
-            font-size: 13px;
-        }
-    </style>
-</head>
-
-<body>
-
-<header>
-    <h1>TIGER</h1>
-    <p>Mein Geschichten-Tagebuch</p>
-    <p>Mein Leben. Meine Abenteuer. Meine Geschichte.</p>
-</header>
-
-<main>
-
-    <div class="geschichte">
-        <h2>🐾 Geschichte 1</h2>
-        <p class="datum">Datum folgt</p>
-
-        <button onclick="abspielen('audio1')">
-            ▶ Geschichte anhören
-        </button>
-
-        <iframe id="audio1" title="Geschichte 1" allow="autoplay"></iframe>
-    </div>
-
-    <div class="geschichte">
-        <h2>🐾 Geschichte 2</h2>
-        <p class="datum">17. Dezember 2026</p>
-
-        <button onclick="abspielen('audio2')">
-            ▶ Geschichte anhören
-        </button>
-
-        <iframe id="audio2" title="Geschichte 2" allow="autoplay"></iframe>
-    </div>
-
-</main>
-
-<footer>
-    © 2026 Tiger | GTA Roleplay
-</footer>
-
-<script>
-    const audios = {
-        audio1: "https://drive.google.com/file/d/1fvXxh2_sl5pKwHL9Sme4rh5MJG1IN91S/view?usp=drive_link",
-        audio2: "https://drive.google.com/file/d/1-WYzScrU7aXRdKUUvSOMYkxxMQZ9f2BJ/view?usp=drive_link"
-    };
-
-    function abspielen(id) {
-        const link = audios[id];
-        const match = link.match(/\/file\/d\/([^/?]+)/)
-            || link.match(/[?&]id=([^&]+)/);
-
-        if (!match) {
-            alert("Audio folgt in Kürze.");
-            return;
-        }
-
-        document.querySelectorAll("iframe").forEach(player => {
-            player.style.display = "none";
-            player.removeAttribute("src");
-        });
-
-        const player = document.getElementById(id);
-
-        player.src = "https://drive.google.com/file/d/"
-            + encodeURIComponent(match[1]) + "/preview";
-
+        player.src = audios[id];
         player.style.display = "block";
     }
 </script>
