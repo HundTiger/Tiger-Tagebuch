@@ -7,9 +7,7 @@
     <title>Tiger – Geschichten-Tagebuch</title>
 
     <style>
-        * {
-            box-sizing: border-box;
-        }
+        * { box-sizing: border-box; }
 
         body {
             margin: 0;
@@ -32,9 +30,7 @@
             margin: 0 0 15px;
         }
 
-        header p {
-            margin: 10px 0;
-        }
+        header p { margin: 10px 0; }
 
         main {
             max-width: 800px;
@@ -76,6 +72,26 @@
             background: #ffe09a;
         }
 
+        button:disabled {
+            background: #505762;
+            color: #c0c5cc;
+            cursor: not-allowed;
+        }
+
+        .demnaechst {
+            background: #292f39;
+            border-color: #505762;
+            color: #a0a5ad;
+        }
+
+        .demnaechst h2 {
+            color: #a0a5ad;
+        }
+
+        .demnaechst .datum {
+            color: #bfc5ce;
+        }
+
         iframe {
             display: none;
             width: 100%;
@@ -83,6 +99,33 @@
             border: none;
             border-radius: 8px;
             margin-top: 20px;
+        }
+
+        .filter {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 25px 0;
+        }
+
+        input, select {
+            flex: 1;
+            min-width: 180px;
+            padding: 12px;
+            background: #242d3a;
+            color: white;
+            border: 1px solid #526780;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        .seiten {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 30px;
         }
 
         footer {
@@ -104,56 +147,208 @@
 
 <main>
 
-    <div class="geschichte">
-        <h2>🐾 Geschichte 1</h2>
-        <p class="datum">16. Dezember 2026</p>
+    <!-- ANKÜNDIGUNG DER NÄCHSTEN GESCHICHTE -->
 
-        <button onclick="abspielen('audio1')">
-            ▶ Geschichte anhören
-        </button>
+    <div class="geschichte demnaechst">
+        <h2>🐾 Geschichte 3</h2>
 
-        <iframe id="audio1"
-                title="Geschichte 1"
-                allow="autoplay">
-        </iframe>
+        <p><i>
+            Das nächste Kapitel wartet auf uns …
+            Was Tiger wohl als Nächstes erleben wird?
+        </i></p>
+
+        <p class="datum">
+            Voraussichtlich wieder online am 22. Dezember 2026
+        </p>
+
+        <button disabled>◷ Bald verfügbar</button>
     </div>
 
-    <div class="geschichte">
-        <h2>🐾 Geschichte 2</h2>
-        <p class="datum">17. Dezember 2026</p>
+    <!-- SUCHE UND ARCHIV -->
 
-        <button onclick="abspielen('audio2')">
-            ▶ Geschichte anhören
-        </button>
+    <div class="filter">
+        <input id="suche"
+               type="search"
+               aria-label="Geschichten suchen"
+               placeholder="Geschichte suchen …">
 
-        <iframe id="audio2"
-                title="Geschichte 2"
-                allow="autoplay">
-        </iframe>
+        <select id="archiv" aria-label="Monat auswählen">
+            <option value="">Alle Monate</option>
+        </select>
     </div>
+
+    <div id="geschichten"></div>
+    <div class="seiten" id="seiten"></div>
 
 </main>
 
-<footer>
-    © 2026 Tiger | GTA Roleplay
-</footer>
+<footer>© 2026 Tiger | GTA Roleplay</footer>
 
 <script>
-    const audios = {
-        audio1: "https://drive.google.com/file/d/1tRPDLZd6iLmkRxWEU9pUCV7Z1Y2UI-wI/preview",
-        audio2: "https://drive.google.com/file/d/1-WYzScrU7aXRdKUUvSOMYkxxMQZ9f2BJ/preview"
-    };
 
-    function abspielen(id) {
+    // HIER WERDEN NEUE GESCHICHTEN EINGETRAGEN
+
+    const geschichten = [
+        {
+            nummer: 1,
+            datum: "2026-12-16",
+            audio: "https://drive.google.com/file/d/1tRPDLZd6iLmkRxWEU9pUCV7Z1Y2UI-wI/preview"
+        },
+        {
+            nummer: 2,
+            datum: "2026-12-17",
+            audio: "https://drive.google.com/file/d/1-WYzScrU7aXRdKUUvSOMYkxxMQZ9f2BJ/preview"
+        }
+    ];
+
+    const proSeite = 10;
+    let aktuelleSeite = 1;
+
+    function datumFormatieren(datum) {
+        return new Date(datum + "T12:00:00")
+            .toLocaleDateString("de-AT", {
+                day: "numeric",
+                month: "long",
+                year: "numeric"
+            });
+    }
+
+    function archivErstellen() {
+        const monate = [...new Set(
+            geschichten.map(g => g.datum.slice(0, 7))
+        )].sort().reverse();
+
+        monate.forEach(monat => {
+            const option = document.createElement("option");
+
+            option.value = monat;
+
+            option.textContent = new Date(monat + "-01T12:00:00")
+                .toLocaleDateString("de-AT", {
+                    month: "long",
+                    year: "numeric"
+                });
+
+            document.getElementById("archiv").appendChild(option);
+        });
+    }
+
+    function anzeigen() {
+        const suche = document.getElementById("suche")
+            .value.toLowerCase().trim();
+
+        const monat = document.getElementById("archiv").value;
+
+        const gefiltert = geschichten
+            .filter(g =>
+                (!monat || g.datum.startsWith(monat)) &&
+                (
+                    ("Geschichte " + g.nummer)
+                        .toLowerCase().includes(suche) ||
+                    datumFormatieren(g.datum)
+                        .toLowerCase().includes(suche) ||
+                    g.datum.includes(suche)
+                )
+            )
+            .sort((a, b) =>
+                b.datum.localeCompare(a.datum) ||
+                b.nummer - a.nummer
+            );
+
+        const anzahlSeiten = Math.max(
+            1, Math.ceil(gefiltert.length / proSeite)
+        );
+
+        aktuelleSeite = Math.min(aktuelleSeite, anzahlSeiten);
+
+        const start = (aktuelleSeite - 1) * proSeite;
+        const auswahl = gefiltert.slice(start, start + proSeite);
+
+        const bereich = document.getElementById("geschichten");
+
+        bereich.innerHTML = auswahl.map(g => `
+            <div class="geschichte">
+
+                <h2>🐾 Geschichte ${g.nummer}</h2>
+
+                <p class="datum">
+                    ${datumFormatieren(g.datum)}
+                </p>
+
+                <button onclick="abspielen(${g.nummer})">
+                    ▶ Geschichte anhören
+                </button>
+
+                <iframe
+                    id="audio${g.nummer}"
+                    title="Geschichte ${g.nummer}"
+                    allow="autoplay">
+                </iframe>
+
+            </div>
+        `).join("");
+
+        if (auswahl.length === 0) {
+            bereich.textContent = "Keine Geschichten gefunden.";
+        }
+
+        document.getElementById("seiten").innerHTML =
+            anzahlSeiten > 1 ? `
+
+                <button onclick="seiteWechseln(-1)"
+                    ${aktuelleSeite === 1 ? "disabled" : ""}>
+                    ← Zurück
+                </button>
+
+                <span>
+                    Seite ${aktuelleSeite} von ${anzahlSeiten}
+                </span>
+
+                <button onclick="seiteWechseln(1)"
+                    ${aktuelleSeite === anzahlSeiten ? "disabled" : ""}>
+                    Weiter →
+                </button>
+
+            ` : "";
+    }
+
+    function abspielen(nummer) {
         document.querySelectorAll("iframe").forEach(player => {
             player.style.display = "none";
             player.removeAttribute("src");
         });
 
-        const player = document.getElementById(id);
-        player.src = audios[id];
+        const geschichte = geschichten.find(
+            g => g.nummer === nummer
+        );
+
+        const player = document.getElementById("audio" + nummer);
+
+        player.src = geschichte.audio;
         player.style.display = "block";
     }
+
+    function seiteWechseln(richtung) {
+        aktuelleSeite += richtung;
+        anzeigen();
+
+        document.querySelector(".filter")
+            .scrollIntoView({ behavior: "smooth" });
+    }
+
+    document.getElementById("suche").addEventListener("input", () => {
+        aktuelleSeite = 1;
+        anzeigen();
+    });
+
+    document.getElementById("archiv").addEventListener("change", () => {
+        aktuelleSeite = 1;
+        anzeigen();
+    });
+
+    archivErstellen();
+    anzeigen();
+
 </script>
 
 </body>
