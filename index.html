@@ -18,19 +18,19 @@
 
         header {
             text-align: center;
-            padding: 65px 20px;
-            background: linear-gradient(135deg, #34465e, #19212e);
+            padding: 20px;
+            background: #081524;
             border-bottom: 3px solid #e6c46b;
         }
 
-        header h1 {
-            font-size: 55px;
-            letter-spacing: 8px;
-            color: #e6c46b;
-            margin: 0 0 15px;
+        .titelbild {
+            display: block;
+            width: 100%;
+            max-width: 450px;
+            height: auto;
+            margin: 0 auto;
+            border-radius: 12px;
         }
-
-        header p { margin: 10px 0; }
 
         main {
             max-width: 800px;
@@ -140,9 +140,10 @@
 <body>
 
 <header>
-    <h1>TIGER</h1>
-    <p>Mein Geschichten-Tagebuch</p>
-    <p>Mein Leben. Meine Abenteuer. Meine Geschichte.</p>
+    <img
+        class="titelbild"
+        src="tiger-banner.png"
+        alt="Tiger – Mein Geschichten-Tagebuch. Mein Leben. Meine Abenteuer. Meine Geschichte.">
 </header>
 
 <main>
@@ -150,6 +151,7 @@
     <!-- ANKÜNDIGUNG DER NÄCHSTEN GESCHICHTE -->
 
     <div class="geschichte demnaechst">
+
         <h2>🐾 Geschichte 3</h2>
 
         <p><i>
@@ -162,11 +164,13 @@
         </p>
 
         <button disabled>◷ Bald verfügbar</button>
+
     </div>
 
     <!-- SUCHE UND ARCHIV -->
 
     <div class="filter">
+
         <input id="suche"
                type="search"
                aria-label="Geschichten suchen"
@@ -175,6 +179,7 @@
         <select id="archiv" aria-label="Monat auswählen">
             <option value="">Alle Monate</option>
         </select>
+
     </div>
 
     <div id="geschichten"></div>
@@ -214,11 +219,13 @@
     }
 
     function archivErstellen() {
+
         const monate = [...new Set(
             geschichten.map(g => g.datum.slice(0, 7))
         )].sort().reverse();
 
         monate.forEach(monat => {
+
             const option = document.createElement("option");
 
             option.value = monat;
@@ -234,6 +241,7 @@
     }
 
     function anzeigen() {
+
         const suche = document.getElementById("suche")
             .value.toLowerCase().trim();
 
@@ -313,6 +321,7 @@
     }
 
     function abspielen(nummer) {
+
         document.querySelectorAll("iframe").forEach(player => {
             player.style.display = "none";
             player.removeAttribute("src");
@@ -329,6 +338,7 @@
     }
 
     function seiteWechseln(richtung) {
+
         aktuelleSeite += richtung;
         anzeigen();
 
