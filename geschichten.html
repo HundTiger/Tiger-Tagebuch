@@ -1,1 +1,532 @@
 
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tiger | Geschichten</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: radial-gradient(ellipse at top, #16304b, #081524 70%);
+    color: #f4f5f7;
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+}
+
+header {
+    text-align: center;
+    padding: 25px 20px 15px;
+}
+
+.titelbild {
+    width: 100%;
+    max-width: 450px;
+    height: auto;
+}
+
+nav {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 15px;
+    border-bottom: 1px solid #e6c46b;
+}
+
+nav a {
+    color: #e6c46b;
+    text-decoration: none;
+    padding: 8px 20px;
+    border: 1px solid #796a44;
+    border-radius: 25px;
+}
+
+nav a:hover,
+nav a.active {
+    background: #e6c46b;
+    color: #081524;
+}
+
+main {
+    max-width: 1000px;
+    margin: 30px auto;
+    padding: 20px;
+}
+
+h1 {
+    color: #e6c46b;
+    text-align: center;
+}
+
+.intro {
+    text-align: center;
+    color: #c4cfda;
+    margin-bottom: 30px;
+}
+
+.filter {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+input,
+select {
+    flex: 1;
+    min-width: 180px;
+    background: #10243a;
+    color: #ffffff;
+    border: 1px solid #796a44;
+    border-radius: 10px;
+    padding: 12px;
+    font-size: 15px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.kachel {
+    background: linear-gradient(145deg, #193550, #10243a);
+    border: 1px solid #796a44;
+    border-radius: 18px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 10px 30px #0004;
+    transition: transform 0.2s;
+}
+
+.kachel:hover {
+    transform: translateY(-4px);
+}
+
+.kachel-kopf {
+    background: #142b43;
+    text-align: center;
+    padding: 25px;
+    border-bottom: 1px solid #796a44;
+}
+
+.pfote {
+    font-size: 48px;
+}
+
+.kapitel {
+    color: #e6c46b;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+.kachel-inhalt {
+    padding: 25px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+h2 {
+    color: #e6c46b;
+    margin: 0 0 8px;
+}
+
+.datum {
+    color: #aab8c7;
+    font-size: 13px;
+}
+
+.beschreibung {
+    margin: 18px 0;
+    flex: 1;
+}
+
+button {
+    border: none;
+    background: #e6c46b;
+    color: #081524;
+    border-radius: 10px;
+    padding: 12px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #ffe19a;
+}
+
+button:disabled {
+    background: #526071;
+    color: #b7c0cc;
+    cursor: default;
+}
+
+.platzhalter {
+    opacity: 0.55;
+    border-style: dashed;
+}
+
+.platzhalter:hover {
+    transform: none;
+}
+
+dialog {
+    width: min(650px, 94%);
+    background: #10243a;
+    color: white;
+    border: 1px solid #e6c46b;
+    border-radius: 18px;
+    padding: 25px;
+}
+
+dialog::backdrop {
+    background: rgba(0, 0, 0, 0.8);
+}
+
+iframe {
+    width: 100%;
+    height: 150px;
+    border: none;
+    border-radius: 10px;
+    margin: 15px 0;
+}
+
+.schliessen {
+    width: 100%;
+}
+
+.seitenwahl {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+footer {
+    text-align: center;
+    color: #aab8c7;
+    font-size: 13px;
+    padding: 30px;
+}
+
+@media (max-width: 600px) {
+    .grid {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <img class="titelbild"
+         src="Tiger-Banner.png"
+         alt="Tiger">
+</header>
+
+<nav>
+    <a href="index.html">Home</a>
+    <a href="geschichten.html" class="active">Geschichten</a>
+    <a href="gaestebuch.html">Gästebuch</a>
+</nav>
+
+<main>
+
+<h1>🐾 Meine Geschichten</h1>
+
+<p class="intro">
+    Begleitet mich auf meinen Abenteuern und erlebt
+    meine Geschichte Kapitel für Kapitel.
+</p>
+
+<div class="filter">
+    <input type="search"
+           id="suche"
+           placeholder="🔍 Geschichte suchen...">
+
+    <select id="archiv">
+        <option value="alle">Alle Monate</option>
+    </select>
+</div>
+
+<div class="grid" id="geschichten"></div>
+
+<div class="seitenwahl" id="seitenwahl">
+    <button id="zurueck">← Zurück</button>
+    <span id="seiteninfo"></span>
+    <button id="weiter">Weiter →</button>
+</div>
+
+</main>
+
+<dialog id="player">
+
+    <h2 id="playerTitel">Geschichte anhören</h2>
+
+    <iframe id="audioPlayer"
+            title="Hörgeschichte"
+            allow="autoplay">
+    </iframe>
+
+    <button class="schliessen" id="schliessen">
+        Schließen
+    </button>
+
+</dialog>
+
+<footer>
+    Tiger – Meine Geschichte geht weiter 🐾
+</footer>
+
+<script>
+
+/* =====================================
+   HIER WERDEN DIE GESCHICHTEN VERWALTET
+   ===================================== */
+
+const geschichten = [
+
+    {
+        nummer: 1,
+        datum: "16. Dezember 2026",
+        monat: "2026-12",
+        beschreibung:
+            "Hier beginnt meine Geschichte. Lernt mich kennen und begleitet mich auf meinem Weg.",
+        audio:
+            "https://drive.google.com/file/d/1tRPDLZd6iLmkRxWEU9pUCV7Z1Y2UI-wI/preview",
+        verfuegbar: true
+    },
+
+    {
+        nummer: 2,
+        datum: "17. Dezember 2026",
+        monat: "2026-12",
+        beschreibung:
+            "Ein neuer Tag, neue Begegnungen und weitere Abenteuer warten auf mich.",
+        audio:
+            "https://drive.google.com/file/d/1-WYzScrU7aXRdKUUvSOMYkxxMQZ9f2BJ/preview",
+        verfuegbar: true
+    },
+
+    {
+        nummer: 3,
+        datum: "Voraussichtlich 22. Dezember 2026",
+        monat: "2026-12",
+        beschreibung:
+            "Das nächste Kapitel wartet auf uns.",
+        audio: "",
+        verfuegbar: false
+    }
+
+];
+
+/* =====================================
+   AUTOMATISCHE DARSTELLUNG
+   ===================================== */
+
+const container =
+    document.getElementById("geschichten");
+
+const suche =
+    document.getElementById("suche");
+
+const archiv =
+    document.getElementById("archiv");
+
+const player =
+    document.getElementById("player");
+
+const audioPlayer =
+    document.getElementById("audioPlayer");
+
+const proSeite = 10;
+let aktuelleSeite = 1;
+
+/* Monatsarchiv automatisch erstellen */
+
+const monate = [
+    ...new Set(geschichten.map(g => g.monat))
+].sort().reverse();
+
+monate.forEach(monat => {
+
+    const option = document.createElement("option");
+
+    option.value = monat;
+
+    const datum = new Date(monat + "-01T12:00:00");
+
+    option.textContent = datum.toLocaleDateString(
+        "de-AT",
+        {
+            month: "long",
+            year: "numeric"
+        }
+    );
+
+    archiv.appendChild(option);
+
+});
+
+/* Geschichten anzeigen */
+
+function anzeigen() {
+
+    const suchtext = suche.value.toLowerCase();
+    const monat = archiv.value;
+
+    const gefiltert = geschichten.filter(g => {
+
+        const text = (
+            "Geschichte " +
+            g.nummer + " " +
+            g.datum + " " +
+            g.beschreibung
+        ).toLowerCase();
+
+        return text.includes(suchtext) &&
+            (monat === "alle" || g.monat === monat);
+
+    });
+
+    const seiten = Math.max(
+        1,
+        Math.ceil(gefiltert.length / proSeite)
+    );
+
+    aktuelleSeite = Math.min(aktuelleSeite, seiten);
+
+    const start = (aktuelleSeite - 1) * proSeite;
+
+    const auswahl = gefiltert.slice(
+        start,
+        start + proSeite
+    );
+
+    container.innerHTML = "";
+
+    auswahl.forEach(g => {
+
+        const kachel = document.createElement("article");
+
+        kachel.className =
+            "kachel" + (g.verfuegbar ? "" : " platzhalter");
+
+        kachel.innerHTML = `
+            <div class="kachel-kopf">
+                <div class="kapitel">
+                    KAPITEL ${String(g.nummer).padStart(2, "0")}
+                </div>
+                <div class="pfote">🐾</div>
+            </div>
+
+            <div class="kachel-inhalt">
+
+                <h2>Geschichte ${g.nummer}</h2>
+
+                <div class="datum">${g.datum}</div>
+
+                <p class="beschreibung">
+                    ${g.beschreibung}
+                </p>
+
+                <button ${g.verfuegbar ? "" : "disabled"}>
+                    ${g.verfuegbar
+                        ? "▶ Geschichte anhören"
+                        : "🔒 Noch nicht verfügbar"}
+                </button>
+
+            </div>
+        `;
+
+        if (g.verfuegbar) {
+
+            kachel.querySelector("button")
+                .addEventListener("click", () => {
+
+                    document.getElementById(
+                        "playerTitel"
+                    ).textContent =
+                        "Geschichte " + g.nummer;
+
+                    audioPlayer.src = g.audio;
+
+                    player.showModal();
+
+                });
+
+        }
+
+        container.appendChild(kachel);
+
+    });
+
+    if (gefiltert.length === 0) {
+
+        container.textContent =
+            "Keine passenden Geschichten gefunden.";
+
+    }
+
+    document.getElementById("seiteninfo").textContent =
+        "Seite " + aktuelleSeite + " von " + seiten;
+
+    document.getElementById("zurueck").disabled =
+        aktuelleSeite <= 1;
+
+    document.getElementById("weiter").disabled =
+        aktuelleSeite >= seiten;
+
+    document.getElementById("seitenwahl").style.display =
+        seiten > 1 ? "flex" : "none";
+
+}
+
+suche.addEventListener("input", () => {
+    aktuelleSeite = 1;
+    anzeigen();
+});
+
+archiv.addEventListener("change", () => {
+    aktuelleSeite = 1;
+    anzeigen();
+});
+
+document.getElementById("zurueck")
+    .addEventListener("click", () => {
+        aktuelleSeite--;
+        anzeigen();
+    });
+
+document.getElementById("weiter")
+    .addEventListener("click", () => {
+        aktuelleSeite++;
+        anzeigen();
+    });
+
+document.getElementById("schliessen")
+    .addEventListener("click", () => {
+        player.close();
+    });
+
+player.addEventListener("close", () => {
+    audioPlayer.src = "about:blank";
+});
+
+anzeigen();
+
+</script>
+
+</body>
+</html>
