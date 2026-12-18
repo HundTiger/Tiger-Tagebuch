@@ -2,364 +2,213 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tiger – Geschichten-Tagebuch</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tiger | Home</title>
 
-    <style>
-        * { box-sizing: border-box; }
+<style>
+* {
+    box-sizing: border-box;
+}
 
-        body {
-            margin: 0;
-            font-family: Arial, sans-serif;
-            background: #141820;
-            color: #ffffff;
-        }
+body {
+    margin: 0;
+    background: radial-gradient(ellipse at top, #16304b, #081524 70%);
+    color: #f4f5f7;
+    font-family: Arial, sans-serif;
+    line-height: 1.8;
+}
 
-        header {
-            text-align: center;
-            padding: 20px;
-            background: #081524;
-            border-bottom: 3px solid #e6c46b;
-        }
+header {
+    text-align: center;
+    padding: 25px 20px 15px;
+}
 
-        .titelbild {
-            display: block;
-            width: 100%;
-            max-width: 450px;
-            height: auto;
-            margin: 0 auto;
-            border-radius: 12px;
-        }
+.titelbild {
+    width: 100%;
+    max-width: 450px;
+    height: auto;
+}
 
-        main {
-            max-width: 800px;
-            margin: 35px auto;
-            padding: 0 20px;
-        }
+nav {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 15px;
+    border-bottom: 1px solid #e6c46b;
+}
 
-        .geschichte {
-            background: #34465e;
-            border: 1px solid #526780;
-            border-left: 5px solid #e6c46b;
-            border-radius: 12px;
-            padding: 25px;
-            margin-bottom: 20px;
-        }
+nav a {
+    color: #e6c46b;
+    text-decoration: none;
+    padding: 8px 20px;
+    border: 1px solid #796a44;
+    border-radius: 25px;
+}
 
-        .geschichte h2 {
-            color: #e6c46b;
-            margin: 0 0 15px;
-        }
+nav a:hover,
+nav a.active {
+    background: #e6c46b;
+    color: #081524;
+}
 
-        .datum {
-            color: #d5dce6;
-            font-size: 14px;
-        }
+main {
+    max-width: 900px;
+    margin: 35px auto;
+    padding: 20px;
+}
 
-        button {
-            background: #e6c46b;
-            color: #141820;
-            padding: 13px 22px;
-            border: none;
-            border-radius: 8px;
-            font-size: 15px;
-            font-weight: bold;
-            cursor: pointer;
-        }
+.panel {
+    background: #10243a;
+    border: 1px solid #796a44;
+    border-radius: 18px;
+    padding: clamp(20px, 5vw, 40px);
+    box-shadow: 0 15px 40px #0004;
+}
 
-        button:hover {
-            background: #ffe09a;
-        }
+h1 {
+    color: #e6c46b;
+    text-align: center;
+    line-height: 1.3;
+}
 
-        button:disabled {
-            background: #505762;
-            color: #c0c5cc;
-            cursor: not-allowed;
-        }
+p {
+    margin-bottom: 20px;
+}
 
-        .demnaechst {
-            background: #292f39;
-            border-color: #505762;
-            color: #a0a5ad;
-        }
+.signature {
+    color: #e6c46b;
+    text-align: right;
+    font-weight: bold;
+}
 
-        .demnaechst h2 {
-            color: #a0a5ad;
-        }
+.button {
+    display: inline-block;
+    background: #e6c46b;
+    color: #081524;
+    padding: 12px 25px;
+    border-radius: 25px;
+    text-decoration: none;
+    font-weight: bold;
+}
 
-        .demnaechst .datum {
-            color: #bfc5ce;
-        }
+.button:hover {
+    background: #ffe19a;
+}
 
-        iframe {
-            display: none;
-            width: 100%;
-            height: 150px;
-            border: none;
-            border-radius: 8px;
-            margin-top: 20px;
-        }
+.button-area {
+    text-align: center;
+    margin-top: 30px;
+}
 
-        .filter {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            margin: 25px 0;
-        }
+footer {
+    text-align: center;
+    color: #aab8c7;
+    font-size: 13px;
+    padding: 25px;
+}
 
-        input, select {
-            flex: 1;
-            min-width: 180px;
-            padding: 12px;
-            background: #242d3a;
-            color: white;
-            border: 1px solid #526780;
-            border-radius: 8px;
-            font-size: 14px;
-        }
-
-        .seiten {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 12px;
-            margin-top: 30px;
-        }
-
-        footer {
-            text-align: center;
-            padding: 30px;
-            color: #aab2bf;
-            font-size: 13px;
-        }
-    </style>
+.version {
+    font-size: 11px;
+    opacity: 0.7;
+}
+</style>
 </head>
 
 <body>
 
 <header>
-    <img
-        class="titelbild"
-        src="Tiger-Banner.png"
-        alt="Tiger – Mein Geschichten-Tagebuch. Mein Leben. Meine Abenteuer. Meine Geschichte.">
+    <img class="titelbild"
+         src="Tiger-Banner.png"
+         alt="Tiger">
 </header>
+
+<nav>
+    <a href="index.html" class="active">Home</a>
+    <a href="geschichten.html">Geschichten</a>
+    <a href="gaestebuch.html">Gästebuch</a>
+</nav>
 
 <main>
 
-    <!-- ANKÜNDIGUNG DER NÄCHSTEN GESCHICHTE -->
+<article class="panel">
 
-    <div class="geschichte demnaechst">
+<h1>🐾 Hallo, ich bin Tiger!</h1>
 
-        <h2>🐾 Geschichte 3</h2>
+<p>
+Mein Name ist Tiger, geschrieben wie Tiger, aber auf Englisch ausgesprochen.
+</p>
 
-        <p><i>
-            Das nächste Kapitel wartet auf uns …
-            Was Tiger wohl als Nächstes erleben wird?
-        </i></p>
+<p>
+Ich bin eine Bulldogge mit getigertem Fell, einem großen Herzen und einer Vergangenheit, die mich bis heute geprägt hat.
+</p>
 
-        <p class="datum">
-            Voraussichtlich wieder online am 22. Dezember 2026
-        </p>
+<p>
+Wenn ich jemanden gut kenne und ihm vertraue, bin ich ein friedlicher, verspielter und ziemlich verschmuster Vierbeiner. Ich genieße Streicheleinheiten und freue mich natürlich auch über das eine oder andere Leckerli.
+</p>
 
-        <button disabled>◷ Bald verfügbar</button>
+<p>
+Bei fremden Menschen bin ich dagegen eher zurückhaltend, schüchtern und manchmal auch ein bisschen ängstlich. Ich brauche eben etwas Zeit, um Vertrauen zu fassen.
+</p>
 
-    </div>
+<p>
+Aber natürlich kommt es auch auf meine Tagesverfassung an. Manchmal siegt meine Neugier. Dann gehe ich vorsichtig auf jemanden zu, schnuppere erst einmal und schaue mir alles ganz genau an. Anschließend entscheide ich, ob ich lieber wieder meiner Wege gehe oder mir vielleicht doch ein paar Kuscheleinheiten abhole.
+</p>
 
-    <!-- SUCHE UND ARCHIV -->
+<p>
+Nicht jede Situation ist für mich einfach. Manche Dinge machen mir Angst, und manchmal reagiere ich deshalb vorsichtiger, als man es vielleicht von mir erwartet. Doch wer mir mit Geduld und Freundlichkeit begegnet, wird schnell merken, dass hinter meiner Unsicherheit ein liebevoller Hund steckt.
+</p>
 
-    <div class="filter">
+<p>
+Hinter mir liegt eine Vergangenheit, die mich geprägt und vorsichtig gemacht hat. Ich habe gelernt, auf meine Instinkte zu hören und meinen eigenen Weg zu gehen.
+</p>
 
-        <input id="suche"
-               type="search"
-               aria-label="Geschichten suchen"
-               placeholder="Geschichte suchen …">
+<p>
+Heute versuche ich, Schritt für Schritt herauszufinden, was Vertrauen, Geborgenheit und ein richtiges Zuhause für mich bedeuten.
+</p>
 
-        <select id="archiv" aria-label="Monat auswählen">
-            <option value="">Alle Monate</option>
-        </select>
+<p>
+Dabei bin ich noch immer ein kleiner Freigeist, der gerne seine Umgebung erkundet, neue Bekanntschaften macht und manchmal einfach nur das Leben auf seinen vier Pfoten genießt.
+</p>
 
-    </div>
+<p>
+Was die Zukunft für mich bereithält, weiß ich noch nicht. Aber ich bin gespannt, welche Begegnungen und Abenteuer noch auf mich warten.
+</p>
 
-    <div id="geschichten"></div>
-    <div class="seiten" id="seiten"></div>
+<p>
+Auf dieser Seite erzähle ich euch von meinen Abenteuern, meinen Ängsten, schönen Momenten und den Menschen, denen ich begegne.
+</p>
+
+<p>
+Wenn ihr mich kennenlernen möchtet, hört in meine Geschichten hinein.
+</p>
+
+<p>
+<strong>Denn meine Geschichte ist noch lange nicht zu Ende.</strong>
+</p>
+
+<p class="signature">
+Euer Tiger. 🐾
+</p>
+
+</article>
+
+<div class="button-area">
+    <a class="button" href="geschichten.html">
+        🐾 Meine Geschichten entdecken
+    </a>
+</div>
 
 </main>
 
-<footer>© 2026 Tiger | GTA Roleplay</footer>
-
-<script>
-
-    // HIER WERDEN NEUE GESCHICHTEN EINGETRAGEN
-
-    const geschichten = [
-        {
-            nummer: 1,
-            datum: "2026-12-16",
-            audio: "https://drive.google.com/file/d/1tRPDLZd6iLmkRxWEU9pUCV7Z1Y2UI-wI/preview"
-        },
-        {
-            nummer: 2,
-            datum: "2026-12-17",
-            audio: "https://drive.google.com/file/d/1-WYzScrU7aXRdKUUvSOMYkxxMQZ9f2BJ/preview"
-        }
-    ];
-
-    const proSeite = 10;
-    let aktuelleSeite = 1;
-
-    function datumFormatieren(datum) {
-        return new Date(datum + "T12:00:00")
-            .toLocaleDateString("de-AT", {
-                day: "numeric",
-                month: "long",
-                year: "numeric"
-            });
-    }
-
-    function archivErstellen() {
-
-        const monate = [...new Set(
-            geschichten.map(g => g.datum.slice(0, 7))
-        )].sort().reverse();
-
-        monate.forEach(monat => {
-
-            const option = document.createElement("option");
-
-            option.value = monat;
-
-            option.textContent = new Date(monat + "-01T12:00:00")
-                .toLocaleDateString("de-AT", {
-                    month: "long",
-                    year: "numeric"
-                });
-
-            document.getElementById("archiv").appendChild(option);
-        });
-    }
-
-    function anzeigen() {
-
-        const suche = document.getElementById("suche")
-            .value.toLowerCase().trim();
-
-        const monat = document.getElementById("archiv").value;
-
-        const gefiltert = geschichten
-            .filter(g =>
-                (!monat || g.datum.startsWith(monat)) &&
-                (
-                    ("Geschichte " + g.nummer)
-                        .toLowerCase().includes(suche) ||
-                    datumFormatieren(g.datum)
-                        .toLowerCase().includes(suche) ||
-                    g.datum.includes(suche)
-                )
-            )
-            .sort((a, b) =>
-                b.datum.localeCompare(a.datum) ||
-                b.nummer - a.nummer
-            );
-
-        const anzahlSeiten = Math.max(
-            1, Math.ceil(gefiltert.length / proSeite)
-        );
-
-        aktuelleSeite = Math.min(aktuelleSeite, anzahlSeiten);
-
-        const start = (aktuelleSeite - 1) * proSeite;
-        const auswahl = gefiltert.slice(start, start + proSeite);
-
-        const bereich = document.getElementById("geschichten");
-
-        bereich.innerHTML = auswahl.map(g => `
-            <div class="geschichte">
-
-                <h2>🐾 Geschichte ${g.nummer}</h2>
-
-                <p class="datum">
-                    ${datumFormatieren(g.datum)}
-                </p>
-
-                <button onclick="abspielen(${g.nummer})">
-                    ▶ Geschichte anhören
-                </button>
-
-                <iframe
-                    id="audio${g.nummer}"
-                    title="Geschichte ${g.nummer}"
-                    allow="autoplay">
-                </iframe>
-
-            </div>
-        `).join("");
-
-        if (auswahl.length === 0) {
-            bereich.textContent = "Keine Geschichten gefunden.";
-        }
-
-        document.getElementById("seiten").innerHTML =
-            anzahlSeiten > 1 ? `
-
-                <button onclick="seiteWechseln(-1)"
-                    ${aktuelleSeite === 1 ? "disabled" : ""}>
-                    ← Zurück
-                </button>
-
-                <span>
-                    Seite ${aktuelleSeite} von ${anzahlSeiten}
-                </span>
-
-                <button onclick="seiteWechseln(1)"
-                    ${aktuelleSeite === anzahlSeiten ? "disabled" : ""}>
-                    Weiter →
-                </button>
-
-            ` : "";
-    }
-
-    function abspielen(nummer) {
-
-        document.querySelectorAll("iframe").forEach(player => {
-            player.style.display = "none";
-            player.removeAttribute("src");
-        });
-
-        const geschichte = geschichten.find(
-            g => g.nummer === nummer
-        );
-
-        const player = document.getElementById("audio" + nummer);
-
-        player.src = geschichte.audio;
-        player.style.display = "block";
-    }
-
-    function seiteWechseln(richtung) {
-
-        aktuelleSeite += richtung;
-        anzeigen();
-
-        document.querySelector(".filter")
-            .scrollIntoView({ behavior: "smooth" });
-    }
-
-    document.getElementById("suche").addEventListener("input", () => {
-        aktuelleSeite = 1;
-        anzeigen();
-    });
-
-    document.getElementById("archiv").addEventListener("change", () => {
-        aktuelleSeite = 1;
-        anzeigen();
-    });
-
-    archivErstellen();
-    anzeigen();
-
-</script>
+<footer>
+    Tiger – Meine Geschichte geht weiter 🐾
+    <br>
+    <span class="version">
+        Webseite Version 1.0 | 18.12.2026
+    </span>
+</footer>
 
 </body>
 </html>
