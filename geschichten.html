@@ -150,6 +150,37 @@ h2 {
 
 /* Hinweis auf neue Erzählerin */
 
+.geschichten-legende {
+    text-align: center;
+    color: #c4cfda;
+    margin: -10px 0 25px;
+    font-size: 14px;
+}
+.herkunft {
+    display: inline-flex;
+    align-self: flex-start;
+    width: fit-content;
+    max-width: 100%;
+    margin-top: 9px;
+    padding: 3px 8px;
+    border-radius: 14px;
+    font-size: 10px;
+    line-height: 1.35;
+    font-weight: bold;
+    letter-spacing: 0.1px;
+}
+.herkunft-live {
+    background: #4c237d;
+    border: 1px solid #b98aff;
+    color: #f0e2ff;
+    opacity: 0.4;
+}
+.herkunft-offline {
+    background: #5e3210;
+    border: 1px solid #ffac48;
+    color: #ffe4ba;
+    opacity: 0.6;
+}
 .erzaehlerin {
     color: #e6c46b;
     font-size: 14px;
@@ -258,6 +289,11 @@ footer {
     meine Geschichte Kapitel für Kapitel.
 </p>
 
+<p class="geschichten-legende">
+    🐾 <strong>Im RP erlebt</strong> = auf dem Server tatsächlich passiert.
+    <strong>Offline-Zwischengeschichte</strong> = erfundene Erlebnisse für Tigers Zeit außerhalb des Servers.
+</p>
+
 <div class="filter">
     <input type="search"
            id="suche"
@@ -307,6 +343,7 @@ const geschichten = [
 
     {
         nummer: 1,
+        herkunft: "live",
         datum: "16. Dezember 2026",
         monat: "2026-12",
         beschreibung:
@@ -319,6 +356,7 @@ const geschichten = [
 
     {
         nummer: 2,
+        herkunft: "live",
         datum: "17. Dezember 2026",
         monat: "2026-12",
         beschreibung:
@@ -332,6 +370,7 @@ const geschichten = [
 
     {
         nummer: 3,
+        herkunft: "live",
         datum: "19. Dezember 2026",
         monat: "2026-12",
         beschreibung:
@@ -344,6 +383,7 @@ const geschichten = [
 
     {
         nummer: 4,
+        herkunft: "offline",
         datum: "20. und 21. Dezember 2026",
         monat: "2026-12",
         beschreibung:
@@ -356,6 +396,7 @@ const geschichten = [
 
     {
         nummer: 5,
+        herkunft: "live",
         datum: "22. Dezember 2026",
         monat: "2026-12",
         beschreibung:
@@ -485,6 +526,12 @@ function anzeigen() {
                 <h2>Geschichte ${g.nummer}</h2>
 
                 <div class="datum">${g.datum}</div>
+
+                ${g.herkunft ? `
+                    <span class="herkunft ${g.herkunft === "offline" ? "herkunft-offline" : "herkunft-live"}">
+                        ${g.herkunft === "offline" ? "📖 Offline-Zwischengeschichte" : "🎮 Im RP erlebt"}
+                    </span>
+                ` : ""}
 
                 <p class="beschreibung">
                     ${g.beschreibung}
