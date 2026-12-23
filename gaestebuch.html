@@ -1,163 +1,49 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="de">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Tiger | Gästebuch</title>
-
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#081524"><title>Tiger | Gästebuch</title>
 <style>
-* {
-    box-sizing: border-box;
-}
-
-body {
-    margin: 0;
-    background: radial-gradient(ellipse at top, #16304b, #081524 70%);
-    color: #f4f5f7;
-    font-family: Arial, sans-serif;
-    line-height: 1.7;
-    min-height: 100vh;
-}
-
-header {
-    text-align: center;
-    padding: 25px 20px 15px;
-}
-
-.titelbild {
-    width: 100%;
-    max-width: 450px;
-    height: auto;
-}
-
-nav {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 12px;
-    padding: 15px;
-    border-bottom: 1px solid #e6c46b;
-}
-
-nav a {
-    color: #e6c46b;
-    text-decoration: none;
-    padding: 8px 20px;
-    border: 1px solid #796a44;
-    border-radius: 25px;
-}
-
-nav a:hover,
-nav a.active {
-    background: #e6c46b;
-    color: #081524;
-}
-
-main {
-    max-width: 850px;
-    margin: 45px auto;
-    padding: 20px;
-}
-
-.panel {
-    background: linear-gradient(145deg, #193550, #10243a);
-    border: 1px solid #796a44;
-    border-radius: 20px;
-    text-align: center;
-    padding: clamp(25px, 6vw, 50px);
-    box-shadow: 0 15px 40px #0004;
-}
-
-.pfote {
-    font-size: 60px;
-}
-
-h1 {
-    color: #e6c46b;
-}
-
-p {
-    color: #dce4ed;
-}
-
-.status {
-    display: inline-block;
-    margin-top: 20px;
-    padding: 10px 20px;
-    border: 1px dashed #796a44;
-    border-radius: 25px;
-    color: #e6c46b;
-    font-size: 14px;
-}
-
-.signatur {
-    margin-top: 30px;
-    color: #e6c46b;
-    font-weight: bold;
-}
-
-footer {
-    text-align: center;
-    color: #aab8c7;
-    font-size: 13px;
-    padding: 30px;
-}
+:root{color-scheme:dark;--bg:#081524;--gold:#e6c46b;--text:#f4f5f7;--muted:#c4cfda}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#16304b,var(--bg) 70%);color:var(--text);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{width:min(940px,calc(100% - 36px));margin:auto}
+.hero{padding:24px 0 0}.banner{width:100%;max-height:340px;object-fit:cover;border-radius:16px;border:1px solid #b5974d;display:block}
+.banner-fallback{display:none;min-height:180px;place-items:center;text-align:center;border:1px solid var(--gold);border-radius:16px;background:linear-gradient(130deg,#132b47,#081524);font-size:clamp(36px,8vw,70px);color:var(--gold);font-weight:800}
+nav{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;padding:18px 0}nav a{color:var(--gold);text-decoration:none;padding:8px 17px;border:1px solid #796a44;border-radius:999px}nav a[aria-current=page],nav a:hover{background:var(--gold);color:var(--bg)}
+main{padding:25px 0 70px}h1{text-align:center;color:var(--gold);margin:0 0 12px;font-size:clamp(28px,5vw,39px)}.intro{text-align:center;color:var(--muted);margin:0 auto 28px;max-width:680px}
+.gast-frame{display:block;width:100%;height:1040px;border:0;border-radius:18px;background:transparent}
+.einrichtung{background:linear-gradient(145deg,#193550,#10243a);border:1px solid #796a44;border-radius:18px;text-align:center;padding:35px 22px;max-width:730px;margin:0 auto}
+.einrichtung p{color:var(--muted)}footer{text-align:center;color:var(--muted);font-size:14px;padding:0 0 28px}
 </style>
 </head>
-
 <body>
-
-<header>
-    <img class="titelbild"
-         src="Tiger-Banner.png"
-         alt="Tiger">
-</header>
-
-<nav>
-    <a href="index.html">Home</a>
-    <a href="geschichten.html">Geschichten</a>
-    <a href="gaestebuch.html" class="active">Gästebuch</a>
+<header class="wrap hero">
+<img class="banner" src="Tiger-Banner.png" alt="Tiger – Banner" onerror="this.style.display='none';document.getElementById('banner-fallback').style.display='grid'">
+<div class="banner-fallback" id="banner-fallback">🐾 TIGER</div>
+<nav aria-label="Hauptnavigation">
+<a href="index.html">Home</a><a href="geschichten.html">Geschichten</a><a href="gaestebuch.html" aria-current="page">Gästebuch</a>
 </nav>
-
-<main>
-
-<section class="panel">
-
-    <div class="pfote">🐾</div>
-
-    <h1>Mein Gästebuch</h1>
-
-    <p>
-        Auch ihr sollt hier eure Pfotenabdrücke
-        hinterlassen können!
-    </p>
-
-    <p>
-        In Zukunft könnt ihr mir hier Nachrichten,
-        Grüße und Kommentare zu meinen Geschichten
-        hinterlassen.
-    </p>
-
-    <p>
-        Ich freue mich schon darauf, von euch zu hören.
-    </p>
-
-    <div class="status">
-        🚧 Bald verfügbar
-    </div>
-
-    <div class="signatur">
-        Euer Tiger 🐾
-    </div>
-
-</section>
-
+</header>
+<main class="wrap">
+<h1>🐾 Tigers Gästebuch</h1>
+<p class="intro">Ein Platz für eure Grüße, Gedanken und Pfotenabdrücke. Ich freue mich, von euch zu hören! 🐶</p>
+<div id="gast-container" class="einrichtung">
+  <h2>Das Gästebuch wird eingerichtet</h2>
+  <p>Sobald die Verbindung zu Google Apps Script eingetragen ist, könnt ihr hier Nachrichten hinterlassen und freigegebene Grüße lesen.</p>
+</div>
 </main>
-
-<footer>
-    Tiger – Meine Geschichte geht weiter 🐾
-</footer>
-
-</body>
-</html>
+<footer class="wrap">Tiger · Meine Geschichte geht weiter 🐾</footer>
+<script>
+  // Hier NACH der Bereitstellung den vollständigen /exec-Link einsetzen:
+  const GAESTEBUCH_SCRIPT_URL = 'HIER_DEINEN_APPS_SCRIPT_EXEC_LINK_EINTRAGEN';
+  if (/^https:\/\/script\.google\.com\/macros\/s\/.+\/exec(?:\?.*)?$/.test(GAESTEBUCH_SCRIPT_URL)) {
+    const iframe = document.createElement('iframe');
+    iframe.className = 'gast-frame';
+    iframe.title = 'Gästebuch – Grüße schreiben und lesen';
+    iframe.loading = 'eager';
+    iframe.referrerPolicy = 'no-referrer';
+    iframe.src = GAESTEBUCH_SCRIPT_URL;
+    document.getElementById('gast-container').replaceWith(iframe);
+  }
+</script>
+</body></html>
